@@ -1,42 +1,40 @@
-# ai-dev-exp-template
+# Day060 — 催促ひと言ほどき
 
-Vite-based single-page template for `ai-dev-day-XXX` repositories.
+> 催促文の強さを整えやすくするためのツールです。
+>
+> Complexity Tier: small
+>
+> Selected Components: none
+>
+> Family / Mechanic: reminder_tone_balance / tone_slider
+>
+> Input -> Output: context_fields -> text_variants
+>
+> Audience Promise: 送れる催促文を短時間で決められる。
 
-## Required meta.json fields
+## 使い方
 
-- `day` (e.g. `Day001`)
-- `title`
-- `description`
-- `genre`
-- `theme`
-- `story_summary`
+このツールでできること
+催促文の強さを整えやすくするためのツールです。
 
-## Theme behavior
+こんな時に使います
+返信が止まった相手に言い過ぎず催促したい時に使います。
 
-- `src/themes.js` defines 8 visual themes.
-- Runtime applies `meta.json.theme` using CSS variables.
-- Day repos should set `theme` with a day-seeded deterministic selector.
+使い方
+1. 状況を入れる
+2. 要点を足す
+3. 送る文を選ぶ
 
-## Component Packs (tiered build)
+## Story
 
-- Template reads `complexity_tier` / `selected_components` from `meta.json`.
-- `selected_components` is missing: runs as small tier baseline with all packs OFF.
-- Unknown component names are ignored safely.
-- Each pack can be toggled independently and app core flow still works.
+- [制作ストーリー](./STORY.md)
+- Complexity hint: Implement the locked brief with one clear hero interaction and keep the main screenshot readable.
+- Publish hook: 相手・目的・期限を自分で入れると、強さ違いの文案と不足情報が同時に出て送る判断が早くなる。
 
-Supported packs:
+## Demo
 
-- `reason_panel`
-- `sample_inputs`
-- `local_storage`
-- `comparison_view`
-- `history_panel`
-- `export_suite`
-- `step_ui`
+🌐 [GitHub Pages](https://ryo909.github.io/ai-dev-day-060/)
 
-### Quality/Fallback integration
+---
 
-- Every pack root includes `data-quality-marker="<pack_name>"` for evaluator detection.
-- Runtime manifest is published to `window.__COMPONENT_PACKS__` and script node `#componentPackManifest`.
-- Static fallback manifest exists at `public/component-pack-manifest.json`.
-- Medium/Large can increase visual depth safely by selecting more packs without changing core logic.
+Day060 / #100日開発
